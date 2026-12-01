@@ -9,6 +9,7 @@ from llm_summary import load_summary
 load_dotenv()
 GMAIL_ADDRESS = os.getenv("GMAIL_ADDRESS")
 GMAIL_APP_PASSWORD = os.getenv("GMAIL_APP_PASSWORD")
+USER_NAME = os.getenv("USER_NAME")
 
 
 def build_email(link):
@@ -22,7 +23,7 @@ def build_email(link):
     Access the full articles here: {link}"""
 
     msg = MIMEText(message)
-    msg["Subject"] = "Daily News for Patrick"
+    msg["Subject"] = f"Daily News for {USER_NAME}"
     msg["From"] = GMAIL_ADDRESS
     msg["To"] = GMAIL_ADDRESS
 

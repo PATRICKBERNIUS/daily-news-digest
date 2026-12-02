@@ -1,5 +1,11 @@
 from anthropic import Anthropic
 import os
+from dotenv import load_dotenv
+from config import ENV, SITE
+
+
+env_path = ENV
+load_dotenv(dotenv_path=env_path)
 
 
 anthropic_api = os.getenv("CLAUDE_API")
@@ -13,7 +19,7 @@ def summarize_articles(articles, TOPICS):
 
 
     if not anthropic_api:
-        raise ValueError("ANTHROPIC_API_KEY is missing or empty. Set it in the .env file")
+        print("ANTHROPIC_API_KEY is missing or empty. Set it in the .env file")
 
 
     full_articles = []
@@ -62,7 +68,7 @@ def summarize_articles(articles, TOPICS):
 
 
 
-def save_llm_summary(summary, output_dir ="site"):
+def save_llm_summary(summary, output_dir=SITE):
 
     file_name = "summary.txt"
 

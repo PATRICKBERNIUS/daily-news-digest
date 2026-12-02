@@ -1,5 +1,8 @@
 import os
 from datetime import datetime
+from config import DATA, SITE
+
+
 
 
 def format_digest(articles):
@@ -29,7 +32,7 @@ def format_digest(articles):
 
 
 
-def save_digest(formated_articles, output_dir ="data"):
+def save_digest(formated_articles, output_dir=DATA):
 
     file_name = f"digest_{datetime.now().strftime('%Y%m%d')}.md"
 
@@ -153,7 +156,7 @@ def format_digest_html(articles):
 
 
 
-def save_digest_html(formated_articles, output_dir ="site"):
+def save_digest_html(formated_articles, output_dir=SITE):
 
     file_name = "index.html"
 

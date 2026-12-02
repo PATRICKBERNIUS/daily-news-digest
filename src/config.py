@@ -4,6 +4,19 @@ Edit TOPICS to change what you track.
 """
 
 
+
+from pathlib import Path
+
+
+PROJ_ROOT = Path(__file__).resolve().parent.parent
+DATA = PROJ_ROOT / "data"
+SITE = PROJ_ROOT / "site"
+ENV = PROJ_ROOT / ".env"
+
+
+
+
+
 TOPICS = [
     "artificial intelligence",
     "technology",

@@ -1,14 +1,15 @@
-from pydantic import ValidateAs
 import os
 import smtplib
 from email.mime.text import MIMEText
 from dotenv import load_dotenv
 import sys
 from llm_summary import load_summary
-from config import USER_NAME
+from config import USER_NAME, ENV
 
 
-load_dotenv()
+
+env_path = ENV
+load_dotenv(dotenv_path=env_path)
 GMAIL_ADDRESS = os.getenv("GMAIL_ADDRESS")
 GMAIL_APP_PASSWORD = os.getenv("GMAIL_APP_PASSWORD")
 
@@ -34,7 +35,8 @@ def build_email(link):
 def send_email(msg):
 
     if not GMAIL_APP_PASSWORD:
-        raise ValueError("No Gmail App Password set. Set it in the .env file.")
+        print("No Gmail App Password set. Set it in the .env file.")
+        return
 
     #connect to server
     with smtplib.SMTP("smtp.gmail.com", 587) as con:

@@ -155,3 +155,8 @@ tests/
 ```
 
 The `data/` and `site/` folders are created when the pipeline runs and are not committed to the repository.
+
+
+## License
+
+Distributed under the MIT License. See [`LICENSE`](LICENSE) for more information.

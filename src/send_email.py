@@ -51,7 +51,6 @@ if __name__ == "__main__":
     link = sys.argv[1]
     test_msg = build_email(link)
     if not send_email(test_msg):
-        send_email(test_msg)
         print("Digest email sent")
     else:
         print("Email not sent.")

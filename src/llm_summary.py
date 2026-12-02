@@ -1,15 +1,29 @@
 from anthropic import Anthropic
 import os
+from dotenv import load_dotenv
+from config import ENV, SITE
+
+
+env_path = ENV
+load_dotenv(dotenv_path=env_path)
 
 
 anthropic_api = os.getenv("CLAUDE_API")
 
 
 
-def summarize_articles(articles):
+def summarize_articles(articles, TOPICS):
+
+
+    if not anthropic_api:
+            return "CLAUDE_API is missing or empty. Set it in the .env file"
+        
 
 
     client = Anthropic(api_key=anthropic_api)
+
+
+    
 
 
     full_articles = []
@@ -29,12 +43,14 @@ def summarize_articles(articles):
 
     prompt = f"""You are writing a daily news briefing for one reader. Below is a list of today's articles.
 
-    Write a cohesive briefing that synthesizes the most important developments across these articles — group related stories together naturally where it makes sense, rather than listing every article one by one. Make sure to identify the big points and updates in Artificial Intelligence, Biotechnology, technology, and health research. Use a natural, spoken tone, as if reading this aloud to someone who wants to stay informed without reading the news themselves. Do not use bullet points, headers, or markdown formatting — write in full paragraphs only.
+    Write a cohesive briefing that synthesizes the most important developments across these articles — group related stories together naturally where it makes sense, rather than listing every article one by one. Make sure to identify the big points and updates in {", ".join(TOPICS)}. Use a natural, spoken tone, as if reading this aloud to someone who wants to stay informed without reading the news themselves. Do not use bullet points, headers, or markdown formatting — write in full paragraphs only.
 
     Today's articles:
     {full_articles_text}
 
     Briefing:"""
+
+
 
     try:
 
@@ -56,7 +72,7 @@ def summarize_articles(articles):
 
 
 
-def save_llm_summary(summary, output_dir ="site"):
+def save_llm_summary(summary, output_dir=SITE):
 
     file_name = "summary.txt"
 
@@ -73,6 +89,6 @@ def save_llm_summary(summary, output_dir ="site"):
 
 
 
-def load_summary(path="site/summary.txt"):
+def load_summary(path=f"{SITE}/summary.txt"):
     with open(path, "r", encoding="utf-8") as f:
         return f.read()

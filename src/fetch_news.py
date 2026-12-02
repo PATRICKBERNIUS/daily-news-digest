@@ -2,9 +2,10 @@ import os
 import time
 import requests
 from dotenv import load_dotenv
+from config import ENV
 
 
-env_path = os.path.join(os.getcwd(), ".env")
+env_path = ENV
 load_dotenv(dotenv_path=env_path)
 
 GNEWS_BASE_URL = "https://gnews.io/api/v4/search"
@@ -44,13 +45,13 @@ def fetch_articles_for_topic(topic, max_articles):
 
 
 
-def fetch_all_articles(topics):
+def fetch_all_articles(topics, num_articles_per_topic):
 
     tops = {}
 
     for topic in topics:
         try:
-            f = fetch_articles_for_topic(topic, 20)
+            f = fetch_articles_for_topic(topic, num_articles_per_topic)
 
             tops[topic] = f
             time.sleep(1)

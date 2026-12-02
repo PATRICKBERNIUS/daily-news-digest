@@ -1,2 +1,6 @@
 Untitled-1.qmd 
 .env
+data
+site
+__pycache__
+.pytest_cache

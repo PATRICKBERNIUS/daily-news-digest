@@ -2,12 +2,14 @@ name: Daily Digest
 
 on:
   schedule: 
-    - cron: "0 10 * * *"
+    - cron: "0 12 * * *"
   workflow_dispatch:
 
 jobs:
   run-digest:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
       - name: Check out code
@@ -31,6 +33,7 @@ jobs:
 
 
       - name: Deploy to github pages
+        id: deployment
         uses: peaceiris/actions-gh-pages@v3
         with: 
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -43,4 +46,7 @@ jobs:
             GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
             GMAIL_APP_PASSWORD : ${{ secrets.GMAIL_APP_PASSWORD }}
 
-        run: python src/send_email.py https://patrickbernius.github.io/daily-news-digest/
+        run: |
+          REPO_NAME="${GITHUB_REPOSITORY#*/}"
+          PAGE_URL="https://${{ github.repository_owner }}.github.io/${REPO_NAME}"
+          python src/send_email.py "$PAGE_URL"

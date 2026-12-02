@@ -1,3 +1,4 @@
+from pydantic import ValidateAs
 import os
 import smtplib
 from email.mime.text import MIMEText
@@ -31,6 +32,10 @@ def build_email(link):
     return msg
 
 def send_email(msg):
+
+    if not GMAIL_APP_PASSWORD:
+        raise ValueError("No Gmail App Password set. Set it in the .env file.")
+
     #connect to server
     with smtplib.SMTP("smtp.gmail.com", 587) as con:
         con.starttls()

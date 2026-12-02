@@ -4,12 +4,13 @@ from email.mime.text import MIMEText
 from dotenv import load_dotenv
 import sys
 from llm_summary import load_summary
+from config import USER_NAME
 
 
 load_dotenv()
 GMAIL_ADDRESS = os.getenv("GMAIL_ADDRESS")
 GMAIL_APP_PASSWORD = os.getenv("GMAIL_APP_PASSWORD")
-USER_NAME = os.getenv("USER_NAME")
+
 
 
 def build_email(link):

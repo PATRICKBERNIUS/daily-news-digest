@@ -43,6 +43,8 @@ jobs:
         env:
             GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
             GMAIL_APP_PASSWORD : ${{ secrets.GMAIL_APP_PASSWORD }}
-            PAGE_URL : ${{ steps.deployment.outputs.page_url }}
 
-        run: python src/send_email.py "$PAGE_URL"
+        run: |
+          REPO_NAME="${GITHUB_REPOSITORY#*/}"
+          PAGE_URL="https://${{ github.repository_owner }}.github.io/${REPO_NAME}"
+          python src/send_email.py "$PAGE_URL"

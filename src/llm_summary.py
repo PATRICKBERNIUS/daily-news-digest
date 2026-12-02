@@ -15,11 +15,15 @@ anthropic_api = os.getenv("CLAUDE_API")
 def summarize_articles(articles, TOPICS):
 
 
+    if not anthropic_api:
+            print("CLAUDE_KEY is missing or empty. Set it in the .env file")
+            return
+
+
     client = Anthropic(api_key=anthropic_api)
 
 
-    if not anthropic_api:
-        print("ANTHROPIC_API_KEY is missing or empty. Set it in the .env file")
+    
 
 
     full_articles = []
@@ -85,6 +89,6 @@ def save_llm_summary(summary, output_dir=SITE):
 
 
 
-def load_summary(path="site/summary.txt"):
+def load_summary(path=f"{SITE}/summary.txt"):
     with open(path, "r", encoding="utf-8") as f:
         return f.read()

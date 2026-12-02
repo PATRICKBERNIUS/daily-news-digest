@@ -41,7 +41,6 @@ def summarize_articles(articles, TOPICS):
     Briefing:"""
 
 
-    if 
 
     try:
 

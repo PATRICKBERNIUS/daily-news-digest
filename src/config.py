@@ -28,7 +28,7 @@ TOPICS = [
 # How many articles to fetch per topic, per run. You can change this
 ARTICLES_PER_TOPIC = 20
 
-
-USER_NAME = "your first name or whatever name you want in the email subject line"
+# replace this with your name for the email subject line
+USER_NAME = "Patrick"
 
 

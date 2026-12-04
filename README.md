@@ -2,7 +2,7 @@
 
 # Daily News Digest
 
-Fetches the day's news on topics you choose, filters out duplicates, and publishes a digest page to GitHub Pages every day. Optionally, it writes an AI summary with Claude and emails it to you. It runs for free on GitHub Actions, with no server needed.
+Fetches the day's news on topics you choose, filters out duplicates, and publishes a digest page to GitHub Pages every day. Optionally, it writes an AI summary with Claude and emails it to you. It runs for free on GitHub Actions, with no server needed. (GITHUB sometimes skips run for some reason, so if you don't see an email some days, or it's not at the scheduled time, don't be alarmed).
 
 ## Setup
 
